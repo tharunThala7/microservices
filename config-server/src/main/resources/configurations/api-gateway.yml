@@ -1,0 +1,44 @@
+server:
+  port: 8222
+
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+      routes:
+        - id: student-service
+          uri: lb://student
+          predicates:
+            - Path=/api/v1/student/**
+
+        - id: school-service
+          uri: lb://school
+          predicates:
+            - Path=/api/v1/school/**
+
+        - id: user-service
+          uri: lb://user
+          predicates:
+            - Path=/api/v1/user/**
+
+        - id: product-service
+          uri: lb://product
+          predicates:
+            - Path=/api/v1/product/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.http: DEBUG
+
+

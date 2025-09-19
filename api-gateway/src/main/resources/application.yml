@@ -1,0 +1,51 @@
+#server:
+#  port: 8222
+#
+#spring:
+#  application:
+#    name: api-gateway
+#  config:
+#    import: optional:configserver:http://localhost:8888
+#
+#  cloud:
+#    gateway:
+#      discovery:
+#        locator:
+#          enabled: true
+#          lower-case-service-id: true
+#
+#      routes:
+#        - id: student-service
+#          uri: lb://student
+#          predicates:
+#            - Path=/api/v1/student/**
+#
+#        - id: school-service
+#          uri: lb://school
+#          predicates:
+#            - Path=/api/v1/school/**
+#
+#        - id: school-service
+#          uri: lb://school
+#          predicates:
+#            - Path=/api/v1/school/**
+#
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/
+#
+#logging:
+#  level:
+#    org.springframework.cloud.gateway: DEBUG
+#    org.springframework.web: DEBUG
+#    org.springframework.http: DEBUG
+
+
+
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: optional:configserver:http://localhost:8888
+
